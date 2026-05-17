@@ -1,0 +1,51 @@
+﻿@model TechMove.Web.Models.ServiceRequest
+@using TechMove.Web.Models
+@{ ViewData["Title"] = "New Service Request"; }
+
+<h2>New Service Request</h2>
+
+<div class="alert alert-info">
+    <strong>Live Exchange Rate:</strong> 1 USD = R @ViewBag.ExchangeRate ZAR
+    <small class="text-muted ms-2">(ZAR cost is auto-calculated on save)</small>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ContractId" class="form-label">Contract</label>
+                <select asp-for="ContractId" asp-items="ViewBag.Contracts"
+                        class="form-select">
+                    <option value="">-- Select Active Contract --</option>
+                </select>
+                <small class="text-muted">
+                    Only Active contracts shown. Expired/On Hold contracts are blocked.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CostUSD" class="form-label">Cost in USD ($)</label>
+                <input asp-for="CostUSD" class="form-control"
+                       type="number" step="0.01" placeholder="e.g. 500.00" />
+                <small class="text-muted">ZAR will be calculated automatically</small>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select"
+                        asp-items="Html.GetEnumSelectList<RequestStatus>()">
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>

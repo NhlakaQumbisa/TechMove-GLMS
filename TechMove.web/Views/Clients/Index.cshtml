@@ -1,0 +1,25 @@
+﻿@model IEnumerable<TechMove.Web.Models.Client>
+@{ ViewData["Title"] = "Clients"; }
+
+<h2 class="mb-4">Clients</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">+ Add Client</a>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Region</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.ContactDetails</td>
+                <td>@c.Region</td>
+            </tr>
+        }
+    </tbody>
+</table>
